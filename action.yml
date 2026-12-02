@@ -1,0 +1,21 @@
+name: Advisory Range Check
+description: Fail CI when a pinned dependency is shown as safe on a GitHub advisory page while it is still vulnerable.
+author: phlppgdfry
+branding:
+  icon: shield
+  color: red
+inputs:
+  path:
+    description: Directory to search for package-lock.json, requirements.txt, composer.lock and Cargo.lock.
+    default: "."
+  fail-on:
+    description: "confirmed (default): fail only on findings confirmed in the code; any: fail on every finding; never: report only."
+    default: confirmed
+outputs:
+  findings:
+    description: Number of findings.
+  checked:
+    description: Number of pinned versions checked.
+runs:
+  using: node24
+  main: src/index.mjs
