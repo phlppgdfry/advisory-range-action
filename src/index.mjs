@@ -4,7 +4,8 @@ import { join, relative, basename } from "node:path";
 import { parseDependencies } from "./lockfile.mjs";
 import { hitsFor, census } from "./check.mjs";
 
-const input = (name, def) => (process.env[`INPUT_${name.toUpperCase().replace(/-/g, "_")}`] || def).trim();
+// GitHub keeps hyphens in input names (INPUT_FAIL-ON); also accept the underscore form for local runs.
+const input = (name, def) => (process.env[`INPUT_${name.toUpperCase()}`] || process.env[`INPUT_${name.toUpperCase().replace(/-/g, "_")}`] || def).trim();
 const root = input("path", ".");
 const failOn = input("fail-on", "confirmed"); // confirmed | any | never
 const SKIP = new Set(["node_modules", ".git", "vendor", "target", ".venv", "venv"]);

@@ -11,7 +11,7 @@ test("census hit for codeigniter4/framework 4.7.2", () => {
 test("action fails on the fixture and passes with fail-on=never", () => {
   const env = { ...process.env, INPUT_PATH: "test/fixtures" };
   assert.throws(() => execFileSync("node", ["src/index.mjs"], { env, stdio: "pipe" }));
-  const out = execFileSync("node", ["src/index.mjs"], { env: { ...env, INPUT_FAIL_ON: "never" } }).toString();
+  const out = execFileSync("node", ["src/index.mjs"], { env: { ...env, "INPUT_FAIL-ON": "never" } }).toString();
   assert.match(out, /2 pinned versions checked/);
   assert.match(out, /::error file=test\/fixtures\/composer.lock/);
 });
