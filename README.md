@@ -1,5 +1,7 @@
 # Advisory Range Check (GitHub Action)
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Advisory%20Range%20Check-blue?logo=github)](https://github.com/marketplace/actions/advisory-range-check) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24747190.svg)](https://doi.org/10.5281/zenodo.24747190)
+
 Fails your build when a pinned dependency is **shown as safe on a GitHub security advisory page while it is still
 vulnerable**.
 
